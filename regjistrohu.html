@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regjistrohu | Qysh o Profa?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a href="index.html" class="logo">Qysh o Profa?</a>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-links">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="kerko.html">Kërko</a></li>
+          <li><a href="vleresimi.html">Vlerëso</a></li>
+          <li><a href="profili.html">Profili</a></li>
+          <li><a href="login.html">Kyçu</a></li>
+          <li><a href="register.html">Regjistrohu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="form-box" aria-labelledby="reg-h">
+      <h1 id="reg-h">Mirë se erdhe! 👋</h1>
+      <p>Ti do të qendrosh anonimisht, kjo përdoret vetëm për të ruajtur të dhënat!</p>
+      <div class="btn-row"><button class="btn" type="button">Vazhdo me Google</button><button class="btn btn-light" type="button">Vazhdo me Email</button></div>
+      <hr class="divider">
+      <h2>Regjistrohu manualisht</h2>
+      <form data-auth="register" novalidate>
+        <div class="field"><label for="emri">Emri</label><input type="text" id="emri" required></div>
+        <div class="field"><label for="email">Email</label><input type="email" id="email" required></div>
+        <div class="field"><label for="password">Fjalëkalimi</label>
+          <div class="pw-wrap"><input type="password" id="password" required><button type="button" class="toggle-pw" data-target="password">Shfaq</button></div></div>
+        <div class="field"><label for="confirm">Përsërit fjalëkalimin</label><input type="password" id="confirm" required></div>
+        <div class="field"><label for="fak">Fakulteti</label>
+          <select id="fak"><option>UBT - CSE</option><option>Ekonomi</option><option>Drejtësi</option><option>Arkitekturë</option></select></div>
+        <fieldset>
+          <legend>Viti i studimit</legend>
+          <div class="inline">
+            <label><input type="radio" name="viti" value="1" checked> Viti 1</label>
+            <label><input type="radio" name="viti" value="2"> Viti 2</label>
+            <label><input type="radio" name="viti" value="3"> Viti 3</label>
+          </div>
+        </fieldset>
+        <label class="inline"><input type="checkbox" id="terms"> Pajtohem me kushtet e përdorimit</label>
+        <p class="form-msg error" role="status"></p>
+        <button type="submit" class="btn">Regjistrohu</button>
+      </form>
+      <p class="form-link">Ke llogari? <a href="login.html">Kyçu</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Qysh o Profa? &ndash; Vlerësoni profesorët. Ndani përvojat. Mbijetoni së bashku!</p>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
