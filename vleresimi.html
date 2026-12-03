@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vlerëso | Qysh o Profa?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="bar">
+      <a href="index.html" class="logo">Qysh o Profa?</a>
+      <nav aria-label="Navigimi kryesor">
+        <ul class="nav-links">
+          <li><a href="index.html">Ballina</a></li>
+          <li><a href="kerko.html">Kërko</a></li>
+          <li><a href="vleresimi.html">Vlerëso</a></li>
+          <li><a href="profili.html">Profili</a></li>
+          <li><a href="login.html">Kyçu</a></li>
+          <li><a href="register.html">Regjistrohu</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="vl-h">
+      <h1 id="vl-h">Shkruaj vlerësimin tënd!</h1>
+            <form id="rate-form">
+        <fieldset>
+          <legend>Sa do ta vlerësoni?</legend>
+          <div class="stars">
+            <input type="radio" name="stars" id="s5" value="5"><label for="s5" title="5">★</label>
+            <input type="radio" name="stars" id="s4" value="4"><label for="s4" title="4">★</label>
+            <input type="radio" name="stars" id="s3" value="3"><label for="s3" title="3">★</label>
+            <input type="radio" name="stars" id="s2" value="2"><label for="s2" title="2">★</label>
+            <input type="radio" name="stars" id="s1" value="1"><label for="s1" title="1">★</label>
+          </div>
+        </fieldset>
+
+        <div class="field"><label for="prof">Profesori</label>
+          <select id="prof"></select></div>
+
+        <div class="field"><label for="v1">Vështirësia e provimit</label>
+          <div class="range-row"><span>I lehtë</span><input type="range" id="v1" name="v1" min="1" max="5" value="3"><span>I vështirë</span></div></div>
+        <div class="field"><label for="v2">Kuptueshmëria</label>
+          <div class="range-row"><span>Pa kuptueshëm</span><input type="range" id="v2" name="v2" min="1" max="5" value="3"><span>Kuptueshëm</span></div></div>
+        <div class="field"><label for="v3">Ngarkesa e punës</label>
+          <div class="range-row"><span>E lehtë</span><input type="range" id="v3" name="v3" min="1" max="5" value="3"><span>E vështirë</span></div></div>
+
+        <div class="field"><label for="koment">Komenti yt (anonim)</label>
+          <textarea id="koment" name="koment" placeholder="Shkruaj përvojën tënde..."></textarea></div>
+
+        <label class="inline"><input type="checkbox" id="anon" name="anon" checked> Posto në mënyrë anonime</label>
+        <p id="rate-msg" class="success" role="status"></p>
+        <button type="submit" class="btn">Posto vlerësimin tuaj</button>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Qysh o Profa? &ndash; Vlerësoni profesorët. Ndani përvojat. Mbijetoni së bashku!</p>
+  </footer>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/rate.js"></script>
+</body>
+</html>
