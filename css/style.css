@@ -53,7 +53,7 @@ h2 {
   margin-bottom: 14px;
 }
 main {
-  felx: 1;
+  flex: 1;
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
