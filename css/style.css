@@ -296,3 +296,272 @@ section {
   font-size: 1.1rem;
   cursor: pointer;
 }
+.dots {
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--grey);
+  border: none;
+  cursor: pointer;
+}
+.dot.active {
+  background: var(--blue);
+}
+
+.form-box {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  max-width: 460px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+label,
+legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--text);
+  color: var(--dark-text);
+}
+
+textarea {
+  border-radius: var(--radius);
+  min-height: 100px;
+  resize: vertical;
+  background: var(--grey);
+}
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+.pw-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.pw-wrap input {
+  padding-right: 70px;
+}
+.toggle-pw {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  color: var(--blue-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+fieldset {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.inline {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.inline label {
+  font-weight: 400;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.error {
+  color: var(--red);
+  font-size: 0.8rem;
+  min-height: 1em;
+}
+.success {
+  color: var(--green);
+  font-size: 0.9rem;
+}
+.divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  margin: 6px 0;
+}
+.form-link {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--grey);
+}
+.form-link a {
+  color: var(--text);
+  text-decoration: underline;
+}
+.filters {
+  background: var(--light);
+  color: var(--dark-text);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.filters .field {
+  flex: 1;
+  min-width: 150px;
+}
+.filters select {
+  background: var(--text);
+  border: 1px solid #aaa;
+}
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.stars input {
+  display: none;
+}
+.stars label {
+  font-size: 2.4rem;
+  color: #555;
+  cursor: pointer;
+  line-height: 1;
+}
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: #f7c948;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+.range-row input {
+  flex: 1;
+  accent-color: var(--blue);
+}
+
+.profile-head {
+  background: linear-gradient(135deg, #0a6bff, #1f48d6);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.profile-head .avatar {
+  width: 84px;
+  height: 84px;
+}
+.stats {
+  display: flex;
+  gap: 12px;
+}
+.stat {
+  flex: 1;
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 14px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 1.6rem;
+}
+.stat span {
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+.site-footer {
+  background: var(--panel);
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+.site-footer {
+  background: var(--panel);
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+  color: var(--grey);
+}
+.badge {
+  background: var(--yellow);
+  color: var(--dark-text);
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 10px;
+  vertical-align: middle;
+}
+.like-btn {
+  background: none;
+  border: 1px solid currentColor;
+  color: inherit;
+  border-radius: 12px;
+  padding: 1px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+}
+.like-btn.liked {
+  background: var(--blue-dark);
+  color: var(--text);
+  border-color: var(--blue-dark);
+}
+.btn-small {
+  padding: 4px 16px;
+  font-size: 0.8rem;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.add-box {
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.add-box form {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.add-box .field {
+  flex: 1;
+  min-width: 160px;
+}
+.add-box .form-msg {
+  width: 100%;
+}
