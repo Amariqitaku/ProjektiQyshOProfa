@@ -1,26 +1,50 @@
-const mine = Store.reviews()
-  .filter((r) => r.mine)
-  .sort((a, b) => b.createdAt - a.createdAt);
-document.getElementById("stat-reviews").textContent = mine.length;
-document.getElementById("stat-likes").textContent = mine.reduce(
-  (s, r) => s + r.likes,
-  0,
-);
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const account = Store.user();
 
-document.getElementById("activity").innerHTML =
-  mine
-    .map((r) => {
-      const p = Store.professor(r.profId);
-      return `
-    <article class="card">
-      <div class="avatar">${Store.esc(p ? p.name.charAt(6) : "?")}</div>
-      <div class="card-body">
-        <h3>Vlerësimi yt për ${Store.esc(p ? p.name : "profesor")}</h3>
-        <p>${Store.esc(r.comment || "Pa koment.")}</p>
-        <small>${r.likes} pëlqime · ${Store.timeAgo(r.createdAt)}</small>
-      </div>
-      <span class="grade ${Store.gradeClass(r.stars)}">${r.stars.toFixed(1)}</span>
-    </article>`;
-    })
-    .join("") ||
-  '<p>Ende nuk ke vlerësuar asnjë profesor. <a href="vleresimi.html" style="text-decoration:underline">Vlerëso të parin</a>.</p>';
+  if (account) {
+    $("p-name").textContent = account.name;
+    $("avatar").textContent = Store.initial(account.name);
+    $("p-sub").textContent =
+      `${account.university}, viti ${account.year === "4" ? "4+" : account.year}`;
+  } else {
+    $("avatar").textContent = "S";
+    $("p-sub").innerHTML =
+      'Nuk je kyçur. <a class="link" href="kycu.html">Kyçu</a> ose <a class="link" href="regjistrohu.html">regjistrohu</a> për ta ruajtur profilin.';
+  }
+
+  function render() {
+    const mine = Store.reviews()
+      .filter((r) => r.mine)
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    $("stat-reviews").textContent = mine.length;
+    $("stat-profs").textContent = new Set(mine.map((r) => r.profId)).size;
+    $("stat-likes").textContent = mine.reduce((sum, r) => sum + r.likes, 0);
+
+    $("activity").innerHTML =
+      mine.map((r) => UI.entry(r, { owner: true })).join("") ||
+      '<p class="empty">Ende nuk ke vlerësuar asnjë profesor. <a href="vleresimi.html">Vlerëso të parin</a>.</p>';
+  }
+
+  document.addEventListener("click", (e) => {
+    const del = e.target.closest("[data-delete]");
+    if (!del) return;
+    if (!del.dataset.armed) {
+      del.dataset.armed = "1";
+      del.textContent = "Konfirmo fshirjen";
+      setTimeout(() => {
+        if (del.isConnected) {
+          delete del.dataset.armed;
+          del.textContent = "Fshij";
+        }
+      }, 4000);
+      return;
+    }
+    Store.deleteReview(del.dataset.delete);
+    render();
+    UI.toast("Vlerësimi u fshi");
+  });
+
+  render();
+})();

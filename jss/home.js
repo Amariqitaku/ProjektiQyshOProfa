@@ -1,100 +1,3 @@
-const feedFor = document.getElementById("feed-for-you");
-const feedTrending = document.getElementById("feed-trending");
-const profList = document.getElementById("prof-list");
-const addForm = document.getElementById("add-prof-form");
-const newReviewId = sessionStorage.getItem("qop_new");
-function reviewCard(r) {
-  const prof = Store.professor(r.profId);
-  if (!prof) return "";
-  const isNew = r.id === newReviewId;
-  return `
-    <article class="card ${isNew ? "featured" : ""}">
-      <div class="avatar">${Store.esc(prof.name.charAt(6) || prof.name.charAt(0))}</div>
-      <div class="card-body">
-        <h3>${Store.esc(prof.name)} ${isNew ? '<span class="badge">I ri</span>' : ""}</h3>
-        <p>${Store.esc(r.comment || "Pa koment.")}</p>
-        <div class="meta">
-          <button class="like-btn ${Store.isLiked(r.id) ? "liked" : ""}" data-like="${r.id}" aria-label="Pëlqe">👍 ${r.likes}</button>
-          <span>${Store.esc(r.author)}</span>
-          <span>${Store.timeAgo(r.createdAt)}</span>
-        </div>
-      </div>
-      <span class="grade ${Store.gradeClass(r.stars)}">${r.stars.toFixed(1)}</span>
-    </article>`;
-}
-
-function renderFeeds() {
-  const reviews = Store.reviews();
-  const latest = [...reviews].sort((a, b) => b.createdAt - a.createdAt);
-  const trending = [...reviews].sort((a, b) => b.likes - a.likes);
-  const empty =
-    "<p>Ende nuk ka vlerësime. Bëhu i pari që vlerëson një profesor!</p>";
-  feedFor.innerHTML = latest.map(reviewCard).join("") || empty;
-  feedTrending.innerHTML = trending.map(reviewCard).join("") || empty;
-}
-
-function renderProfessors() {
-  const list = Store.professors();
-  profList.innerHTML =
-    list
-      .map((p) => {
-        const avg = Store.average(p.id);
-        return `
-      <article class="card">
-        <div class="card-body">
-          <h3>${Store.esc(p.name)}</h3>
-          <p>${Store.esc(p.subject)} · ${Store.esc(p.faculty)}</p>
-          <a class="btn btn-small" href="vleresimi.html?prof=${p.id}">Vlerëso</a>
-        </div>
-        <span class="grade ${avg ? Store.gradeClass(avg) : ""}">${avg ? avg.toFixed(1) : "–"}</span>
-      </article>`;
-      })
-      .join("") || "<p>Nuk ka profesorë ende.</p>";
-}
-
-document.addEventListener("click", (e) => {
-  const btn = e.target.closest("[data-like]");
-  if (!btn) return;
-  Store.toggleLike(btn.dataset.like);
-  renderFeeds();
-});
-
-addForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const msg = document.getElementById("add-msg");
-  const name = addForm.name.value.trim();
-  const faculty = addForm.faculty.value;
-  const subject = addForm.subject.value.trim();
-  msg.className = "form-msg error";
-
-  if (name.length < 3) {
-    msg.textContent = "Shkruaj emrin e profesorit (min. 3 shkronja).";
-    return;
-  }
-  if (!faculty) {
-    msg.textContent = "Zgjidh fakultetin.";
-    return;
-  }
-  if (!subject) {
-    msg.textContent = "Shkruaj lëndën.";
-    return;
-  }
-
-  const prof = Store.addProfessor({ name, faculty, subject });
-  if (!prof) {
-    msg.textContent = "Ky profesor ekziston tashmë.";
-    return;
-  }
-
-  addForm.reset();
-  msg.className = "form-msg success";
-  msg.innerHTML = `U shtua ${Store.esc(prof.name)}! <a href="vleresimi.html?prof=${prof.id}" style="text-decoration:underline">Vlerëso tani</a>`;
-  renderProfessors();
-});
-
-renderFeeds();
-renderProfessors();
-sessionStorage.removeItem("qop_new");
 (() => {
   const $ = (id) => document.getElementById(id);
   const esc = Store.esc;
@@ -107,10 +10,12 @@ sessionStorage.removeItem("qop_new");
   } catch {}
 
   $("scale-bad").innerHTML = `${UI.mark(1.8, "a", "sm")} nën 2.5: e vështirë`;
-  $("scale-mid").innerHTML = `${UI.mark(3.2, "b", "sm")} 2.5 deri 3.9: e pranueshme`;
-  $("scale-good").innerHTML = `${UI.mark(4.5, "c", "sm")} 4.0 e lart: e rekomanduar`;
+  $("scale-mid").innerHTML =
+    `${UI.mark(3.2, "b", "sm")} 2.5 deri 3.9: e pranueshme`;
+  $("scale-good").innerHTML =
+    `${UI.mark(4.5, "c", "sm")} 4.0 e lart: e rekomanduar`;
 
-=  function ranked() {
+  function ranked() {
     return Store.professors()
       .map((p) => ({ p, s: Store.stats(p.id) }))
       .filter((x) => x.s.count > 0)
@@ -146,7 +51,8 @@ sessionStorage.removeItem("qop_new");
     let forYou = latest;
     const note = $("feed-note");
     if (account && account.university) {
-      const mine = (r) => (Store.professor(r.profId) || {}).university === account.university;
+      const mine = (r) =>
+        (Store.professor(r.profId) || {}).university === account.university;
       forYou = [...latest.filter(mine), ...latest.filter((r) => !mine(r))];
       note.hidden = false;
       note.textContent = `Fillimisht ato nga ${account.university}, universiteti yt.`;
@@ -154,7 +60,10 @@ sessionStorage.removeItem("qop_new");
 
     const empty = `<p class="empty">Ende nuk ka vlerësime. <a href="vleresimi.html">Vlerëso të parin profesor</a>.</p>`;
     const draw = (list) =>
-      list.slice(0, 10).map((r) => UI.entry(r, { isNew: r.id === newId })).join("") || empty;
+      list
+        .slice(0, 10)
+        .map((r) => UI.entry(r, { isNew: r.id === newId }))
+        .join("") || empty;
     $("feed-fyp").innerHTML = draw(forYou);
     $("feed-trending").innerHTML = draw(trending);
   }
@@ -184,7 +93,7 @@ sessionStorage.removeItem("qop_new");
   function openAddBox() {
     if (location.hash === "#shto") {
       details.open = true;
-      form.elements['name'].focus({ preventScroll: true });
+      form.elements["name"].focus({ preventScroll: true });
     }
   }
   window.addEventListener("hashchange", openAddBox);
@@ -193,6 +102,37 @@ sessionStorage.removeItem("qop_new");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const f = form.elements;
-    const name = f['name'].value.trim();
-    const subject = f['lenda'].value.trim();
-... (29 lines left)
+    const name = f["name"].value.trim();
+    const subject = f["lenda"].value.trim();
+    const university = f["fakullteti"].value;
+    const program = f["drejtimi"].value;
+    msg.className = "form-msg error";
+
+    if (name.length < 3)
+      return fail(
+        "Shkruaj emrin e profesorit (të paktën 3 shkronja).",
+        f["name"],
+      );
+    if (!subject) return fail("Shkruaj lëndën.", f["lenda"]);
+    if (!university) return fail("Zgjidh universitetin.", f["fakullteti"]);
+    if (!program) return fail("Zgjidh drejtimin.", f["drejtimi"]);
+
+    const res = Store.addProfessor({ name, university, program, subject });
+    if (!res.ok) {
+      msg.innerHTML = `${esc(res.existing.name)} ekziston tashmë. <a href="profa.html?id=${esc(res.existing.id)}">Shiko profilin</a>.`;
+      return;
+    }
+    form.reset();
+    msg.className = "form-msg success";
+    msg.innerHTML = `U shtua ${esc(res.prof.name)}. <a href="vleresimi.html?prof=${esc(res.prof.id)}">Vlerëso tani</a>`;
+  });
+
+  function fail(text, field) {
+    msg.textContent = text;
+    field.focus();
+  }
+
+  renderSpotlight();
+  renderFeeds();
+  renderProfessors();
+})();
