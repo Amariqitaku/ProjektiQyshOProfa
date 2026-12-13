@@ -73,3 +73,86 @@
     </main>
   </body>
 </html>
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kërko | Qysh o Profa?</title>
+    <meta name="theme-color" content="#f6f8fd" />
+    <link rel="icon" type="image/png" href="logoqyshoprofa-small.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shantell+Sans:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script defer src="js/store.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/search.js"></script>
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+      <section class="search-big" aria-labelledby="kerko-h">
+        <h1 id="kerko-h">Kërko profesorin</h1>
+        <form role="search" onsubmit="return false">
+          <label class="sr" for="q">Emri i profesorit ose lënda</label>
+          <input type="search" id="q" placeholder="Emri ose lënda, p.sh. databaza" autocomplete="off" />
+        </form>
+      </section>
+
+      <section aria-labelledby="filtro-h">
+        <h2 class="sr" id="filtro-h">Filtro</h2>
+        <div class="filters">
+          <div class="field">
+            <label for="fakullteti">Universiteti</label>
+            <select id="fakullteti" data-options="universities" data-placeholder="Të gjitha"></select>
+          </div>
+          <div class="field">
+            <label for="drejtimi">Drejtimi</label>
+            <select id="drejtimi" data-options="programs" data-placeholder="Të gjitha"></select>
+          </div>
+          <div class="field">
+            <label for="veshtiresia">Vështirësia e provimit</label>
+            <select id="veshtiresia">
+              <option value="">Të gjitha</option>
+              <option value="easy">E lehtë</option>
+              <option value="mid">Mesatare</option>
+              <option value="hard">E vështirë</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="min">Nota minimale</label>
+            <select id="min">
+              <option value="">Çfarëdo</option>
+              <option value="3">3.0 e lart</option>
+              <option value="4">4.0 e lart</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sort">Rendit sipas</label>
+            <select id="sort">
+              <option value="best">Nota më e lartë</option>
+              <option value="easy">Provimi më i lehtë</option>
+              <option value="most">Më shumë vlerësime</option>
+              <option value="az">Emri A–Z</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="rezultatet-h">
+        <h2 id="rezultatet-h" class="result-count" aria-live="polite">Rezultatet</h2>
+        <div class="feed" id="results"></div>
+      </section>
+
+      <div class="compare-bar" id="compare-bar" hidden>
+        <span id="compare-text"></span>
+        <a class="btn btn-small" id="compare-go" href="krahaso.html">Krahaso</a>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+  </body>
+</html>
