@@ -18,10 +18,12 @@
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
-
+    <main id="main">
       <section class="form-box" aria-labelledby="login-h">
         <h1 id="login-h">Mirë se u ktheve</h1>
-        <p class="lead">Kyçu që feed-i të të tregojë së pari vlerësimet nga universiteti yt.</p>
+        <p class="lead">
+          Kyçu që feed-i të të tregojë së pari vlerësimet nga universiteti yt.
+        </p>
         <form data-auth="login" novalidate>
           <div class="field">
             <label for="email">Email</label>
@@ -30,15 +32,31 @@
           <div class="field">
             <label for="password">Fjalëkalimi</label>
             <div class="pw-wrap">
-              <input type="password" id="password" autocomplete="current-password" required />
-              <button type="button" class="toggle-pw" data-target="password" aria-pressed="false">Shfaq</button>
+              <input
+                type="password"
+                id="password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                data-target="password"
+                aria-pressed="false"
+              >
+                Shfaq
+              </button>
             </div>
           </div>
           <p class="form-msg error" role="status"></p>
           <button type="submit" class="btn">Kyçu</button>
         </form>
-        <p class="form-link">Nuk ke llogari? <a href="regjistrohu.html">Regjistrohu</a></p>
-        <p class="note">Version demo: llogaria ruhet vetëm në këtë shfletues.</p>
+        <p class="form-link">
+          Nuk ke llogari? <a href="regjistrohu.html">Regjistrohu</a>
+        </p>
+        <p class="note">
+          Version demo: llogaria ruhet vetëm në këtë shfletues.
+        </p>
       </section>
     </main>
 

@@ -18,9 +18,13 @@
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
+    <main id="main">
       <section class="form-box" aria-labelledby="reg-h">
         <h1 id="reg-h">Mirë se erdhe</h1>
-        <p class="lead">Vlerësimet e tua mbeten anonime. Llogaria na shërben vetëm për t'i ruajtur ato.</p>
+        <p class="lead">
+          Vlerësimet e tua mbeten anonime. Llogaria na shërben vetëm për t'i
+          ruajtur ato.
+        </p>
         <form data-auth="register" novalidate>
           <div class="field">
             <label for="emri">Emri ose nofka</label>
@@ -33,33 +37,64 @@
           <div class="field">
             <label for="password">Fjalëkalimi</label>
             <div class="pw-wrap">
-              <input type="password" id="password" autocomplete="new-password" required />
-              <button type="button" class="toggle-pw" data-target="password" aria-pressed="false">Shfaq</button>
+              <input
+                type="password"
+                id="password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-pw"
+                data-target="password"
+                aria-pressed="false"
+              >
+                Shfaq
+              </button>
             </div>
           </div>
           <div class="field">
             <label for="confirm">Përsërit fjalëkalimin</label>
-            <input type="password" id="confirm" autocomplete="new-password" required />
+            <input
+              type="password"
+              id="confirm"
+              autocomplete="new-password"
+              required
+            />
           </div>
           <div class="field">
             <label for="uni">Universiteti</label>
-            <select id="uni" data-options="universities" data-placeholder="Zgjidh..."></select>
+            <select
+              id="uni"
+              data-options="universities"
+              data-placeholder="Zgjidh..."
+            ></select>
           </div>
           <fieldset>
             <legend>Viti i studimit</legend>
             <div class="inline">
-              <label><input type="radio" name="viti" value="1" checked /> Viti 1</label>
+              <label
+                ><input type="radio" name="viti" value="1" checked /> Viti
+                1</label
+              >
               <label><input type="radio" name="viti" value="2" /> Viti 2</label>
               <label><input type="radio" name="viti" value="3" /> Viti 3</label>
-              <label><input type="radio" name="viti" value="4" /> Viti 4+</label>
+              <label
+                ><input type="radio" name="viti" value="4" /> Viti 4+</label
+              >
             </div>
           </fieldset>
-          <label class="inline"><input type="checkbox" id="terms" /> Pajtohem me kushtet e përdorimit</label>
+          <label class="inline"
+            ><input type="checkbox" id="terms" /> Pajtohem me kushtet e
+            përdorimit</label
+          >
           <p class="form-msg error" role="status"></p>
           <button type="submit" class="btn">Regjistrohu</button>
         </form>
         <p class="form-link">Ke llogari? <a href="kycu.html">Kyçu</a></p>
-        <p class="note">Version demo: llogaria ruhet vetëm në këtë shfletues.</p>
+        <p class="note">
+          Version demo: llogaria ruhet vetëm në këtë shfletues.
+        </p>
       </section>
     </main>
 

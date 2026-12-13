@@ -19,11 +19,17 @@
   </head>
   <body>
     <header class="site-header" id="site-header"></header>
+    <main id="main">
       <section class="search-big" aria-labelledby="kerko-h">
         <h1 id="kerko-h">Kërko profesorin</h1>
-        <form role="search" onsubmit="return false">
+        <form role="search" onsubmit="return false;">
           <label class="sr" for="q">Emri i profesorit ose lënda</label>
-          <input type="search" id="q" placeholder="Emri ose lënda, p.sh. databaza" autocomplete="off" />
+          <input
+            type="search"
+            id="q"
+            placeholder="Emri ose lënda, p.sh. databaza"
+            autocomplete="off"
+          />
         </form>
       </section>
 
@@ -32,11 +38,19 @@
         <div class="filters">
           <div class="field">
             <label for="fakullteti">Universiteti</label>
-            <select id="fakullteti" data-options="universities" data-placeholder="Të gjitha"></select>
+            <select
+              id="fakullteti"
+              data-options="universities"
+              data-placeholder="Të gjitha"
+            ></select>
           </div>
           <div class="field">
             <label for="drejtimi">Drejtimi</label>
-            <select id="drejtimi" data-options="programs" data-placeholder="Të gjitha"></select>
+            <select
+              id="drejtimi"
+              data-options="programs"
+              data-placeholder="Të gjitha"
+            ></select>
           </div>
           <div class="field">
             <label for="veshtiresia">Vështirësia e provimit</label>
@@ -68,7 +82,9 @@
       </section>
 
       <section aria-labelledby="rezultatet-h">
-        <h2 id="rezultatet-h" class="result-count" aria-live="polite">Rezultatet</h2>
+        <h2 id="rezultatet-h" class="result-count" aria-live="polite">
+          Rezultatet
+        </h2>
         <div class="feed" id="results"></div>
       </section>
 
