@@ -1,68 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="sq">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kycu | Qysh o Profa?</title>
+    <title>Kyçu | Qysh o Profa?</title>
+    <meta name="theme-color" content="#f6f8fd" />
+    <link rel="icon" type="image/png" href="logoqyshoprofa-small.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shantell+Sans:wght@600;800&display=swap"
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/main.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/main.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="bar">
-        <a href="index.html" class="logo">Qysh O Profa?</a>
-        <nav aria-label="Navigimi kryesore">
-          <ul class="nav-links">
-            <li><a href="index.html">Ballina</a></li>
-            <li><a href="search.html">Kerko</a></li>
-            <li><a href="vleresimi.html">Vleresimi</a></li>
-            <li><a href="profili.html">Profili</a></li>
-            <li><a href="kycu.html">Kycu</a></li>
-            <li><a href="regjistrohu.html">Regjistrohu</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="form-box" aria-labelledby="login-home">
-        <h1 id="login-home">Mire se u ktheve!</h1>
-        <p>Ju lutem kycu ne menyren qe je regjistruar!</p>
-        <div class="btn-row">
-          <button class="btn" type="button">Vazhdo me Google</button
-          ><button class="btn-row2" type="button">Vazhdo me Email</button>
-        </div>
-        <hr class="Ndaresi" />
-        <h2>Kycu Manualisht</h2>
+    <header class="site-header" id="site-header"></header>
+      <section class="form-box" aria-labelledby="login-h">
+        <h1 id="login-h">Mirë se u ktheve</h1>
+        <p class="lead">Kyçu që feed-i të të tregojë së pari vlerësimet nga universiteti yt.</p>
         <form data-auth="login" novalidate>
           <div class="field">
-            <label for="Email">Email</label
-            ><input type="email" id="email" required />
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" required />
           </div>
           <div class="field">
-            <label for="password">Fjalekalimi</label>
+            <label for="password">Fjalëkalimi</label>
             <div class="pw-wrap">
-              <input type="password" id="password" required /><button
-                type="button"
-                class="toggle-pw"
-                data-target="password"
-              >
-                Shfaq
-              </button>
+              <input type="password" id="password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw" data-target="password" aria-pressed="false">Shfaq</button>
             </div>
           </div>
-          <label class="inline"><input type="checkbox" />Me mbaj mend</label>
           <p class="form-msg error" role="status"></p>
-          <button type="submit" class="btn">Kycu</button>
+          <button type="submit" class="btn">Kyçu</button>
         </form>
-        <p class="form-link">
-          Nuk ke llogari? <a href="regjistrohu.html">Regjistrohu!</a>
-        </p>
+        <p class="form-link">Nuk ke llogari? <a href="regjistrohu.html">Regjistrohu</a></p>
+        <p class="note">Version demo: llogaria ruhet vetëm në këtë shfletues.</p>
       </section>
     </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
   </body>
 </html>

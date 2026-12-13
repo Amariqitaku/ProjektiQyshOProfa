@@ -4,67 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Profili | Qysh o Profa?</title>
+    <meta name="theme-color" content="#f6f8fd" />
+    <link rel="icon" type="image/png" href="logoqyshoprofa-small.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shantell+Sans:wght@600;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/store.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/profile.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/profili.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="bar">
-        <a href="index.html" class="logo">Qysh o Profa?</a>
-        <nav aria-label="Navigimi kryesor">
-          <ul class="nav-links">
-            <li><a href="index.html">Ballina</a></li>
-            <li><a href="search.html">Kërko</a></li>
-            <li><a href="vleresimi.html">Vlerëso</a></li>
-            <li><a href="profili.html">Profili</a></li>
-            <li><a href="kycu.html">Kyçu</a></li>
-            <li><a href="regjistrohu.html">Regjistrohu</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <header class="profile-head">
-        <div class="avatar">S</div>
+    <header class="site-header" id="site-header"></header>
+
+      <div class="profile-head">
+        <div class="avatar" id="avatar" aria-hidden="true">?</div>
         <div>
-          <h1>Studenti</h1>
-          <p>UBT - CSE</p>
+          <h1 id="p-name">Student anonim</h1>
+          <p id="p-sub"></p>
         </div>
-      </header>
+      </div>
 
       <section aria-labelledby="stat-h">
-        <h2 id="stat-h">Statistikat</h2>
+        <h2 id="stat-h" class="sr">Statistikat</h2>
         <div class="stats">
-          <div class="stat">
-            <strong id="stat-reviews">0</strong><span>Vlerësime</span>
-          </div>
-          <div class="stat">
-            <strong id="stat-likes">0</strong><span>Pëlqime</span>
-          </div>
-          <div class="stat"><strong>22/23</strong><span>Gjenerata</span></div>
+          <div class="stat"><strong id="stat-reviews">0</strong><span>Vlerësime</span></div>
+          <div class="stat"><strong id="stat-profs">0</strong><span>Profesorë të vlerësuar</span></div>
+          <div class="stat"><strong id="stat-likes">0</strong><span>Herë të dobishme</span></div>
         </div>
       </section>
 
       <section aria-labelledby="akt-h">
         <h2 id="akt-h">Aktiviteti im</h2>
-        <div class="cards" id="activity"></div>
+        <div class="feed" id="activity"></div>
       </section>
     </main>
-    <footer class="site-footer">
-      <p>
-        &copy; 2026 Qysh o Profa? &ndash; Vlerësoni profesorët. Ndani përvojat.
-        Mbijetoni së bashku!
-      </p>
-    </footer>
-    <script src="js/store.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/profile.js"></script>
+
+    <footer class="site-footer" id="site-footer"></footer>
   </body>
 </html>

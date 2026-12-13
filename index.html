@@ -1,128 +1,181 @@
 <!doctype html>
-<html lang="en">
+<html lang="sq">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Qysh o Profa</title>
+    <title>Qysh o Profa? | Vlerëso profesorët</title>
+    <meta
+      name="description"
+      content="Vlerëso profesorët, lexo përvojat e kolegëve dhe zgjidh lëndët me mend."
+    />
+    <meta name="theme-color" content="#f6f8fd" />
+    <link rel="icon" type="image/png" href="logoqyshoprofa-small.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Shantell+Sans:wght@600;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/store.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/home.js"></script>
+    <script defer src="js/store.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/home.js"></script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="bar">
-        <a href="index.html" class="logo"
-          >Qysh O Profa?
-          <img src="logoqyshoprofa.png" width="100px" alt="" />
-        </a>
-        <nav aria-label="Kryesore Navigimi">
-          <li><a href="index.html">Ballina</a></li>
-          <li><a href="search.html">Kerko</a></li>
-          <li><a href="vleresimi.html">Vleresimi</a></li>
-          <li><a href="profili.html">Profili</a></li>
-          <li><a href="kycu.html">Kycu</a></li>
-          <li><a href="regjistrohu.html">Regjistrohu</a></li>
-        </nav>
-      </div>
-    </header>
-    <main>
-      <section class="banner">
-        <h1>
-          Vleresoni profesoret. <br />
-          Ndani pervojat.
-        </h1>
-        <p>
-          Jepi note nga 1-5 profesoreve dhe ndaj vleresimin me koleget tjere per
-          ti ndihmuar ata.
-        </p>
-        <div class="btn-row">
-          <a href="kycu.html" class="btn">Kycu</a>
-          <a href="regjistrohu.html" class="btn-row2">Regjistrohu</a>
+    <header class="site-header" id="site-header"></header>
+
+      <section class="hero" aria-labelledby="hero-h">
+        <div class="hero-text">
+          <h1 id="hero-h">Vlerësoni profesorët.<br />Ndani përvojat.</h1>
+          <p class="lead">
+            Jepi notë nga 1 deri në 5 profesorëve dhe ndaje përvojën me kolegët,
+            që të zgjedhin me mend para se të regjistrojnë lëndën.
+          </p>
+          <form
+            class="search-form"
+            action="search.html"
+            method="get"
+            role="search"
+          >
+            <label class="sr" for="hero-q">Kërko profesor ose lëndë</label>
+            <input
+              type="search"
+              id="hero-q"
+              name="q"
+              placeholder="Kërko profesor ose lëndë"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn">Kërko</button>
+          </form>
+          <p class="hint">
+            Nuk e gjen profesorin?
+            <a class="link" href="#shto">Shtoje vetë</a>.
+          </p>
         </div>
+
+        <div id="spotlight" aria-live="polite"></div>
       </section>
+
       <section aria-labelledby="si-punon">
-        Si punon?
-        <div class="slider">
-          <article class="slideri">
-            <span class="ngjyra kuqe">1.0</span>
-          </article>
-          <article class="slideri">
-            <span class="ngjyra verdh">3.0</span>
-          </article>
-          <article class="slideri">
-            <span class="ngjyra gjelbert">4.0</span>
-          </article>
-          <div class="kontrola-slideri">
-            <button class="arrow para" aria-label="Para">&#8249;</button>
-            <div class="dots"></div>
-            <button class="arrow pas" aria-label="Pas">&#8250;</button>
-          </div>
+        <h2 id="si-punon">Si punon</h2>
+        <ol class="steps">
+          <li>
+            <h3>Gjej profesorin</h3>
+            <p>Kërko me emër ose lëndë. Nuk ke nevojë të shkruash ë dhe ç.</p>
+          </li>
+          <li>
+            <h3>Jepi notën</h3>
+            <p>
+              Yje nga 1 deri në 5, sa e vështirë ishte lënda dhe sa shpjegon
+              qartë. Mund ta bësh anonimisht.
+            </p>
+          </li>
+          <li>
+            <h3>Lexo notat e të tjerëve</h3>
+            <p>Ngjyra të tregon me një shikim si ka shkuar për shokët e tu.</p>
+          </li>
+        </ol>
+        <div class="scale" aria-label="Kuptimi i ngjyrave">
+          <div id="scale-bad"></div>
+          <div id="scale-mid"></div>
+          <div id="scale-good"></div>
         </div>
-      </section>
-      <section class="add-box" aria-labelledby="add-h">
-        <h2 id="add-h">Shto nje profesor</h2>
-        <form id="shto-profesor-form" novalidate>
-          <div class="field">
-            <label for="name">Emri</label
-            ><input type="text" id="name" name="name" />
-          </div>
-          <div class="field">
-            <label for="fakullteti">Fakullteti</label>
-            <select name="fakullteti" id="fakullteti">
-              <option value="">Zgjidh...</option>
-              <option>UBT</option>
-              <option>UP</option>
-              <option>AAB</option>
-              <option>Universum</option>
-              <option>Heimerer</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="drejtimi">Drejtimi</label>
-            <select name="drejtimi" id="drejtimi">
-              <option value="">Zgjidh...</option>
-              <option>Shkenca Kompjuterike</option>
-              <option>Inxhinieri</option>
-              <option>Dizajn Grafik</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="lenda">Lënda</label
-            ><input type="text" id="lenda" name="lenda" />
-          </div>
-          <button type="submit" class="btn">Shto</button>
-          <p id="add-msg" class="form-msg" role="status"></p>
-        </form>
       </section>
 
       <div class="layout">
-        <div class="kolona-kryesore">
-          <section aria-labelledby="feed-home">
-            <h2 id="feed-home">Feed-i i vleresimeve</h2>
-            <div class="tabs" role="tablist">
-              <button class="tab active" data-tab="ty">Per ty!</button>
-              <button class="tab" data-tab="trending">Trending</button>
+        <section aria-labelledby="feed-h">
+          <h2 id="feed-h">Çfarë po thuhet</h2>
+          <div class="tabs" role="tablist" aria-label="Lloji i feed-it">
+            <button
+              class="tab"
+              role="tab"
+              id="tab-ty"
+              aria-selected="true"
+              aria-controls="feed-fyp"
+            >
+              Për ty
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              id="tab-trending"
+              aria-selected="false"
+              aria-controls="feed-trending"
+              tabindex="-1"
+            >
+              Më të dobishmet
+            </button>
+          </div>
+          <p class="note" id="feed-note" hidden></p>
+          <div
+            class="feed"
+            id="feed-fyp"
+            role="tabpanel"
+            aria-labelledby="tab-ty"
+          ></div>
+          <div
+            class="feed"
+            id="feed-trending"
+            role="tabpanel"
+            aria-labelledby="tab-trending"
+            hidden
+          ></div>
+        </section>
+
+        <aside aria-labelledby="profesoret-h">
+          <section>
+            <div class="section-head">
+              <h2 id="profesoret-h">Më të vlerësuarit</h2>
+              <a class="link" href="search.html">Të gjithë</a>
             </div>
-            <div class="cards" id="feed-fyp" data-panel="ty"></div>
-            <div
-              class="cards"
-              id="feed-trending"
-              data-panel="trending"
-              hidden
-            ></div>
+            <div class="prof-list" id="profa-list"></div>
           </section>
-        </div>
-        <aside aria-labelledby="profesoret-home">
-          <h2 id="profesoret-home">Profesoret</h2>
-          <div class="cards" id="profa-list"></div>
         </aside>
       </div>
+
+      <details class="add-box" id="shto">
+        <summary>Shto një profesor</summary>
+        <form id="shto-profesor-form" novalidate>
+          <div class="field">
+            <label for="name">Emri</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="p.sh. Prof. Dr. Emri Mbiemri"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="lenda">Lënda</label>
+            <input type="text" id="lenda" name="lenda" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="fakullteti">Universiteti</label>
+            <select
+              id="fakullteti"
+              name="fakullteti"
+              data-options="universities"
+              data-placeholder="Zgjidh..."
+            ></select>
+          </div>
+          <div class="field">
+            <label for="drejtimi">Drejtimi</label>
+            <select
+              id="drejtimi"
+              name="drejtimi"
+              data-options="programs"
+              data-placeholder="Zgjidh..."
+            ></select>
+          </div>
+          <p id="add-msg" class="form-msg" role="status"></p>
+          <div class="btn-row">
+            <button type="submit" class="btn">Shto profesorin</button>
+          </div>
+        </form>
+      </details>
     </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
   </body>
 </html>
